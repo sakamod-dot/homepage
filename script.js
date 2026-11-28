@@ -1,6 +1,6 @@
 const createThumbnail = (className, project) => {
   const thumbnail = document.createElement('div');
-  thumbnail.className = className;
+  thumbnail.className = `${className} tile-panel`;
 
   if (project.image) {
     const image = document.createElement('img');
@@ -14,9 +14,50 @@ const createThumbnail = (className, project) => {
   return thumbnail;
 };
 
+const isValidProjectLink = link => {
+  if (
+    !link
+    || typeof link !== 'object'
+    || Array.isArray(link)
+    || typeof link.label !== 'string'
+    || !link.label.trim()
+    || typeof link.url !== 'string'
+  ) {
+    return false;
+  }
+
+  try {
+    const url = new URL(link.url);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
+
+const createProjectLinks = links => {
+  if (!links || links.length === 0) {
+    return null;
+  }
+
+  const container = document.createElement('div');
+  container.className = 'project-links';
+
+  links.forEach(({ label, url }) => {
+    const link = document.createElement('a');
+    link.className = 'tile-button';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label;
+    container.append(link);
+  });
+
+  return container;
+};
+
 const createProjectCard = (project, featured = false) => {
   const article = document.createElement('article');
-  article.className = featured ? 'slide-item' : 'work-card';
+  article.className = `${featured ? 'slide-item' : 'work-card'} tile-panel`;
   article.append(createThumbnail(featured ? 'slide-thumb' : 'card-thumb', project));
 
   if (featured) {
@@ -25,6 +66,10 @@ const createProjectCard = (project, featured = false) => {
     const description = document.createElement('p');
     description.textContent = project.description;
     article.append(title, description);
+    const links = createProjectLinks(project.links);
+    if (links) {
+      article.append(links);
+    }
     return article;
   }
 
@@ -39,11 +84,16 @@ const createProjectCard = (project, featured = false) => {
 
   project.tags.forEach(tag => {
     const tagElement = document.createElement('span');
+    tagElement.className = 'tile-panel';
     tagElement.textContent = tag;
     tags.append(tagElement);
   });
 
   body.append(title, description, tags);
+  const links = createProjectLinks(project.links);
+  if (links) {
+    body.append(links);
+  }
   article.append(body);
   return article;
 };
@@ -59,6 +109,10 @@ const renderWorks = projects => {
     || project.tags.some(tag => typeof tag !== 'string')
     || typeof project.featured !== 'boolean'
     || ('image' in project && typeof project.image !== 'string')
+    || ('links' in project && (
+      !Array.isArray(project.links)
+      || project.links.some(link => !isValidProjectLink(link))
+    ))
   )) {
     throw new Error('element.jsonの制作物データ形式が正しくありません。');
   }
