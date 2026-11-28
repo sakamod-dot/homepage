@@ -1,37 +1,517 @@
-body {
+/* 基本リセットと設定 */
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: sans-serif;
+  padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f1f5f9;              /* 明るいオフホワイトの文字 */
+  background-color: #09090b;   /* 深い漆黒のベース背景 */
+  line-height: 1.6;
+}
+
+/* ナビゲーションバー */
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 1000; 
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 30px;
-  background-color: #222;
-  color: #fff;
+  padding: 16px 32px;
+  background: rgba(9, 9, 11, 0.85); /* 半透明の黒 */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #27272a;
 }
 
 .nav-logo {
-  font-size: 1.2rem;
-  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
 }
 
 .nav-links a {
-  color: #fff;
   text-decoration: none;
-  margin-left: 20px;
-  font-size: 0.95rem;
+  color: #a1a1aa;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
 }
 
 .nav-links a:hover {
-  text-decoration: underline;
+  color: #ffffff;
 }
 
-section {
-  scroll-margin-top: 60px;
+/* ==============================
+   左右2カラムレイアウト（PC向け）
+   ============================== */
+.split-layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* 左カラム：ダークグレーのカード */
+.left-column {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: #121215;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid #27272a;
+}
+
+.info-block h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #71717a;
+  margin-bottom: 8px;
+}
+
+.name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.lead {
+  font-size: 0.95rem;
+  color: #a1a1aa;
+}
+
+.profile-list {
+  list-style: none;
+  font-size: 0.9rem;
+  color: #d4d4d8;
+}
+
+.profile-list li {
+  margin-bottom: 6px;
+}
+
+.profile-list strong {
+  color: #ffffff;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tags span {
+  background: #1e1e24;
+  color: #e4e4e7;
+  border: 1px solid #2e2e36;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* ==============================
+   1. 自己紹介下のSNSアイコン
+   ============================== */
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #1e1e24;
+  color: #e4e4e7;
+  border: 1px solid #2e2e36;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-icons a:hover {
+  background-color: #ffffff;
+  color: #09090b;
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.social-more-btn {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #2e2e36;
+  background-color: #1e1e24;
+  color: #d4d4d8;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.social-more-btn:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background-color: #27272a;
+}
+
+/* ==============================
+   右カラム：Works（スライダー＆カード）
+   ============================== */
+.right-column {
+  min-width: 0;
+}
+
+.right-column h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.sub-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #71717a;
+  margin-bottom: 12px;
+}
+
+/* スライダー部分 */
+.slider-wrapper {
+  margin-bottom: 40px;
+}
+
+.works-slider {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+
+/* スクロールバーもダーク仕様に */
+.works-slider::-webkit-scrollbar {
+  height: 6px;
+}
+.works-slider::-webkit-scrollbar-track {
+  background: #121215;
+  border-radius: 999px;
+}
+.works-slider::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 999px;
+}
+.works-slider::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+.slide-item {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  background: #121215;
+  border: 1px solid #27272a;
+  border-radius: 16px;
   padding: 20px;
+}
+
+.slide-item h3 {
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.slide-item p {
+  font-size: 0.9rem;
+  color: #a1a1aa;
+}
+
+.slide-thumb {
+  position: relative;
+  height: 180px;
+  background: linear-gradient(135deg, #18181b, #27272a);
+  border: 1px solid #2e2e36;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #71717a;
+  margin-bottom: 16px;
+}
+
+/* カード一覧 */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.work-card {
+  background: #121215;
+  border: 1px solid #27272a;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+  border-color: #52525b;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+
+.card-thumb {
+  position: relative;
+  height: 140px;
+  background: #18181b;
+  border-bottom: 1px solid #27272a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #71717a;
+}
+
+.slide-thumb img,
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body h3 {
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  font-size: 0.88rem;
+  color: #a1a1aa;
+  margin-bottom: 14px;
+}
+
+.card-tags {
+  display: flex;
+  gap: 6px;
+}
+
+.card-tags span {
+  font-size: 0.75rem;
+  background: rgba(56, 189, 248, 0.12); /* ダーク背景に映えるシアンアクセント */
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* ==============================
+   2. Contacts ポップアップ（モーダル）
+   ============================== */
+.contact-modal {
+  border: 1px solid #27272a;
+  border-radius: 20px;
+  padding: 0;
+  max-width: 480px;
+  width: calc(100% - 32px);
+  margin: auto;
+  background: #121215;
+  color: #f1f5f9;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+}
+
+.contact-modal::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.contact-modal[open] {
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-inner {
+  padding: 28px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.modal-header h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.close-btn {
+  background: #1e1e24;
+  border: 1px solid #2e2e36;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #a1a1aa;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.close-btn:hover {
+  background: #27272a;
+  color: #ffffff;
+}
+
+.modal-desc {
+  font-size: 0.9rem;
+  color: #a1a1aa;
+  margin-bottom: 20px;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+a.contact-card:hover {
+  border-color: #52525b;
+  background-color: #1e1e24;
+  transform: translateX(4px);
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.contact-icon.github { background: #27272a; border: 1px solid #3f3f46; }
+.contact-icon.x-twitter { background: #000000; border: 1px solid #3f3f46; }
+.contact-icon.zenn { background: #3ea8ff; }
+.contact-icon.mail { background: #10b981; }
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info strong {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.contact-info span {
+  font-size: 0.8rem;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e4e4e7;
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover {
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+.copy-btn.copied {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+/* ==============================
+   スマホ・タブレット対応（900px以下）
+   ============================== */
+@media (max-width: 900px) {
+  .split-layout {
+    grid-template-columns: 1fr;
+    padding: 24px 16px;
+  }
+
+  .left-column {
+    position: static;
+  }
 }

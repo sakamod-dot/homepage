@@ -1,0 +1,30 @@
+[
+  {
+    "title": "プロジェクト A",
+    "description": "HTML/CSS/JSで作成したポートフォリオサイト。",
+    "thumbnail": "Project A",
+    "tags": ["HTML", "CSS"],
+    "featured": true
+  },
+  {
+    "title": "プロジェクト B",
+    "description": "API連携を使った天気予報ダッシュボード。",
+    "thumbnail": "Project B",
+    "tags": ["JavaScript", "API"],
+    "featured": true
+  },
+  {
+    "title": "プロジェクト C",
+    "description": "タスク管理をシンプルにするWebアプリ。",
+    "thumbnail": "Project C",
+    "tags": ["React", "UI"],
+    "featured": true
+  },
+  {
+    "title": "プロジェクト D",
+    "description": "データ分析用の自動化スクリプト群。",
+    "thumbnail": "Project D",
+    "tags": ["Python"],
+    "featured": false
+  }
+]

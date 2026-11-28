@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sakamod's HomePage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./design.css">
 </head>
 <body>
@@ -11,19 +12,122 @@
   <header class="navbar">
     <div class="nav-logo">Sakamod's HomePage</div>
     <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#works">Works</a>
-      <a href="#profile">Profile</a>
-      <a href="#skills">Skills &amp; Certifications</a>
+      <a href="#contacts" id="openContactModal">Contacts</a>
     </nav>
   </header>
 
-  <main>
-    <section id="about" style="height: 800px;">About</section>
-    <section id="works" style="height: 800px;">Works</section>
-    <section id="profile" style="height: 800px;">Profile</section>
-    <section id="skills" style="height: 800px;">Skills &amp; Certifications</section>
+  <!-- 左右2カラムの親コンテナ -->
+  <main class="split-layout">
+    
+    <!-- 【左カラム】About・Profile・Skills -->
+    <div class="left-column">
+      <section id="about" class="info-block">
+        <h2>About</h2>
+        <h1 class="name">sakamod</h1>
+        <p class="lead">エンジニア志望の大学生。日々好きなことを学び実践してます。</p>
+        
+        <!-- 1. 自己紹介下のシンプルなSNSアイコン -->
+        <div class="social-icons">
+          <!-- GitHub -->
+          <a href="https://github.com/sakamod-dot" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <!-- X (Twitter) -->
+          <a href="https://x.com/sakamod32" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <!-- もっと見る（ポップアップ起動ボタン） -->
+          <button type="button" class="social-more-btn" id="openContactFromIcon" aria-label="その他の連絡先">
+            + More
+          </button>
+        </div>
+      </section>
+
+      <section id="profile" class="info-block">
+        <h2>Profile</h2>
+        <ul class="profile-list">
+          <li><strong>拠点：</strong>山口県</li>
+          <li><strong>興味：</strong>ゲーム開発/ハードウェア</li>
+          <li><strong>一言：</strong>器用貧乏卒業したい</li>
+        </ul>
+      </section>
+
+      <section id="skills" class="info-block">
+        <h2>Skills &amp; Certifications</h2>
+        <div class="skill-tags">
+          <span>HTML / CSS</span>
+          <span>JavaScript</span>
+          <span>Python</span>
+          <span>Unity / C#</span>
+          <span>基本情報技術者</span>
+          <span>ITパスポート</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- 【右カラム】Works -->
+    <div class="right-column">
+      <section id="works">
+        <h2>Works</h2>
+
+        <div class="slider-wrapper">
+          <p class="sub-label">Featured Projects</p>
+          <div class="works-slider" id="featuredProjects"></div>
+        </div>
+
+        <p class="sub-label">All Projects</p>
+        <div class="works-grid" id="allProjects"></div>
+        <p id="worksLoadError" role="alert" hidden></p>
+      </section>
+    </div>
+
   </main>
+
+  <dialog id="contactModal" class="contact-modal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2>Contacts &amp; Links</h2>
+        <button type="button" id="closeContactModal" class="close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <p class="modal-desc">制作物の感想やご連絡など、お気軽にどうぞ！</p>
+
+      <div class="contact-list">
+        <a href="https://github.com/sakamod-dot" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-icon github">GH</div>
+          <div class="contact-info">
+            <strong>GitHub</strong>
+            <span>@sakamod-dot — ソースコード・公開実績はこちら</span>
+          </div>
+        </a>
+
+        <a href="https://x.com/sakamod32" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-icon x-twitter">X</div>
+          <div class="contact-info">
+            <strong>X (Twitter)</strong>
+            <span>@sakamod32 — 日常メイン</span>
+          </div>
+        </a>
+
+        <a href="https://note.com/sakamod" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <div class="contact-icon zenn">N</div>
+          <div class="contact-info">
+            <strong>Note</strong>
+            <span>@sakamod — 問題と解決。たまにしか書かない</span>
+          </div>
+        </a>
+
+        <!-- メールアドレスコピー機能付き -->
+        <div class="contact-card email-box">
+          <div class="contact-icon mail">@</div>
+          <div class="contact-info">
+            <strong>Email</strong>
+            <span id="emailText">sakamod36@gmail.com</span>
+          </div>
+          <button type="button" id="copyEmailBtn" class="copy-btn">コピー</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <script src="./script.js" defer></script>
 </body>
