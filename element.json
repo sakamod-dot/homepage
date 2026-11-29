@@ -6,7 +6,8 @@
     "tags": ["Pyhon"],
     "featured": true,
     "links": [
-      { "label": "GitHub", "url": "https://github.com/sakamod-dot/newsdatadir" }
+      { "label": "GitHub", "url": "https://github.com/sakamod-dot/newsdatadir" },
+      {"label":"Note","url":"https://note.com/sakamod/n/na1751403a68c"}
     ]
   },
   {
