@@ -1,7 +1,7 @@
 [
   {
     "title": "NewsDataDir",
-    "description": "ollmaによるRSS経済ニュースの分析ライブラリ",
+    "description": "ollmaによるRSS経済ニュースの分析アプリ",
     "image": "images/economy.jpg",
     "tags": ["Pyhon"],
     "featured": true,
@@ -33,7 +33,7 @@
   },
   {
     "title": "[開発途中]Hekuno",
-    "description": "マルチモニター切り替えをサポートするソフトしばらく凍結中。",
+    "description": "マルチモニター切り替えをサポートするソフト。いつか続きやる。",
     "image": "images/hekuno.png",
     "tags": ["C#"],
     "featured": false,
