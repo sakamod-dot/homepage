@@ -10,24 +10,45 @@
     ]
   },
   {
-    "title": "プロジェクト B",
-    "description": "API連携を使った天気予報ダッシュボード。",
-    "thumbnail": "Project B",
-    "tags": ["JavaScript", "API"],
-    "featured": true
+    "title": "怪談白補助ツール",
+    "description": "TRPGの怪談白をやりやすくするツールです。本来トップページに使うべきルートドメインをうっかり割り当ててしまったけど、面白いから放置。",
+    "image": "images/fire.png",
+    "tags": ["JavaScript", "HTML / CSS"],
+    "featured": true,
+    "links":[
+      {"label":"Link","url":"https://sakamod.com/"},
+      {"label":"GitHub","url":"https://github.com/sakamod-dot/kaidanhaku"}
+    ]
   },
   {
-    "title": "プロジェクト C",
-    "description": "タスク管理をシンプルにするWebアプリ。",
-    "thumbnail": "Project C",
-    "tags": ["React", "UI"],
-    "featured": true
+    "title": "Pixiv APIトークン取得ツール",
+    "description": "トークンを引っ張ってくるexeです。",
+    "image": "images/DL.png",
+    "tags": ["Pyhon"],
+    "featured": false,
+    "links":[
+      {"label":"GitHub","url":"https://github.com/sakamod-dot/EasyPixivGetTokenExe"},
+      {"label":"Note","url":"https://note.com/sakamod/n/n2e1d7f42e79b?app_launch=false"}
+    ]
   },
   {
-    "title": "プロジェクト D",
-    "description": "データ分析用の自動化スクリプト群。",
-    "thumbnail": "Project D",
-    "tags": ["Python"],
-    "featured": false
+    "title": "[開発途中]Hekuno",
+    "description": "マルチモニター切り替えをサポートするソフトしばらく凍結中。",
+    "image": "images/hekuno.png",
+    "tags": ["C#"],
+    "featured": false,
+    "links":[
+      {"label":"GitHub","url":"https://github.com/sakamod-dot/ToggleMonitorSoft-Hekuno-"}
+    ]
+  },
+  {
+    "title": "Portfolio(Homepage)",
+    "description": "このサイト自身。公開中",
+    "image": "images/portfolio.png",
+    "tags": ["JavaScript","HTML / CSS"],
+    "featured": false,
+    "links":[
+      {"label":"GitHub","url":"https://github.com/sakamod-dot/homepage"}
+    ]
   }
 ]

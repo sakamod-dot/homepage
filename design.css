@@ -1,12 +1,4 @@
 /* 基本リセットと設定 */
-@font-face {
-  font-family: "DotGothic16";
-  src: url("./DotGothic16-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -26,7 +18,7 @@ html {
 }
 
 body {
-  font-family: "DotGothic16", sans-serif;
+  font-family: "Chakra Petch", "Noto Sans JP", sans-serif;
   color: #f1f5f9;              /* 明るいオフホワイトの文字 */
   background-color: #09090b;   /* 深い漆黒のベース背景 */
   background-image: url("./resoces/tile2.png");
@@ -53,7 +45,6 @@ button {
 }
 
 .nav-logo {
-  font-family: "DotGothic16", sans-serif;
   font-weight: 700;
   font-size: 1.1rem;
   color: #ffffff;
@@ -105,7 +96,6 @@ button {
 }
 
 .info-block h2 {
-  font-family: "DotGothic16", sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -114,7 +104,6 @@ button {
 }
 
 .name {
-  font-family: "DotGothic16", sans-serif;
   font-size: 2.6rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -196,7 +185,6 @@ button {
   border: 1px solid #2e2e36;
   background-color: #1e1e24;
   color: #d4d4d8;
-  font-family: "DotGothic16", sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -218,7 +206,6 @@ button {
 }
 
 .right-column h2 {
-  font-family: "DotGothic16", sans-serif;
   font-size: 1.8rem;
   color: #ffffff;
   margin-bottom: 16px;
@@ -441,7 +428,6 @@ button {
 }
 
 .modal-header h2 {
-  font-family: "DotGothic16", sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: #ffffff;
@@ -503,7 +489,6 @@ a.contact-card:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "DotGothic16", sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   color: #ffffff;
