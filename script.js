@@ -1,13 +1,14 @@
 const createThumbnail = (className, project) => {
   const thumbnail = document.createElement('div');
-  thumbnail.className = `${className} tile-panel`;
+  thumbnail.className = className;
 
   if (project.image) {
     const image = document.createElement('img');
     image.src = project.image;
-    image.alt = project.thumbnail;
+    image.alt = project.thumbnail || project.title;
     thumbnail.append(image);
   } else {
+    thumbnail.classList.add('tile-panel');
     thumbnail.textContent = project.thumbnail;
   }
 
@@ -57,24 +58,27 @@ const createProjectLinks = links => {
 
 const createProjectCard = (project, featured = false) => {
   const article = document.createElement('article');
-  article.className = `${featured ? 'slide-item' : 'work-card'} tile-panel`;
+  article.className = featured ? 'slide-item' : 'work-card';
   article.append(createThumbnail(featured ? 'slide-thumb' : 'card-thumb', project));
 
   if (featured) {
+    const body = document.createElement('div');
+    body.className = 'slide-body tile-panel';
     const title = document.createElement('h3');
     title.textContent = project.title;
     const description = document.createElement('p');
     description.textContent = project.description;
-    article.append(title, description);
+    body.append(title, description);
     const links = createProjectLinks(project.links);
     if (links) {
-      article.append(links);
+      body.append(links);
     }
+    article.append(body);
     return article;
   }
 
   const body = document.createElement('div');
-  body.className = 'card-body';
+  body.className = 'card-body tile-panel';
   const title = document.createElement('h3');
   title.textContent = project.title;
   const description = document.createElement('p');
@@ -104,11 +108,15 @@ const renderWorks = projects => {
     || typeof project !== 'object'
     || typeof project.title !== 'string'
     || typeof project.description !== 'string'
-    || typeof project.thumbnail !== 'string'
+    || ('thumbnail' in project && typeof project.thumbnail !== 'string')
+    || (!project.image && typeof project.thumbnail !== 'string')
     || !Array.isArray(project.tags)
     || project.tags.some(tag => typeof tag !== 'string')
     || typeof project.featured !== 'boolean'
-    || ('image' in project && typeof project.image !== 'string')
+    || ('image' in project && (
+      typeof project.image !== 'string'
+      || !project.image.trim()
+    ))
     || ('links' in project && (
       !Array.isArray(project.links)
       || project.links.some(link => !isValidProjectLink(link))
@@ -117,15 +125,50 @@ const renderWorks = projects => {
     throw new Error('element.jsonの制作物データ形式が正しくありません。');
   }
 
-  const featuredProjects = document.getElementById('featuredProjects');
+  const featuredContainer = document.getElementById('featuredProjects');
   const allProjects = document.getElementById('allProjects');
+  const featured = projects.filter(project => project.featured).slice(0, 3);
 
   projects.forEach(project => {
     allProjects.append(createProjectCard(project));
-    if (project.featured) {
-      featuredProjects.append(createProjectCard(project, true));
-    }
   });
+
+  const featuredCards = featured.map((project, index) => {
+    const card = createProjectCard(project, true);
+    card.setAttribute('aria-roledescription', 'slide');
+    card.setAttribute('aria-label', `${index + 1} of ${featured.length}: ${project.title}`);
+    featuredContainer.append(card);
+    return card;
+  });
+
+  const setActiveCard = activeIndex => {
+    featuredCards.forEach((card, index) => {
+      const isActive = index === activeIndex;
+      card.classList.toggle('is-active', isActive);
+      card.setAttribute('aria-hidden', String(!isActive));
+      card.inert = !isActive;
+    });
+  };
+  setActiveCard(0);
+
+  if (
+    featuredCards.length > 1
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    let activeIndex = 0;
+    window.setInterval(() => {
+      if (
+        document.hidden
+        || featuredContainer.matches(':hover')
+        || featuredContainer.contains(document.activeElement)
+      ) {
+        return;
+      }
+
+      activeIndex = (activeIndex + 1) % featuredCards.length;
+      setActiveCard(activeIndex);
+    }, 5000);
+  }
 };
 
 fetch('./element.json')

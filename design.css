@@ -16,8 +16,8 @@
 :root {
   --tile1-image: url("./resoces/tile1.png");
   --tile3-image: url("./resoces/tile3.png");
-  --tile-slice: 1 1 3 1;
-  --tile-border-width: 1px 1px 3px 1px;
+  --tile-slice: 1 1 1 1;
+  --tile-border-width: 1px 1px 1px 1px;
   --tile2-size: 128px;
 }
 
@@ -100,6 +100,8 @@ button {
   padding: 32px;
   border-radius: 16px;
   border: 1px solid #27272a;
+  --tile-slice: 1 1 2 1;
+  --tile-border-width: 1px 1px 1px 1px;
 }
 
 .info-block h2 {
@@ -235,44 +237,51 @@ button {
 }
 
 .works-slider {
-  display: flex;
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 12px;
-}
-
-/* スクロールバーもダーク仕様に */
-.works-slider::-webkit-scrollbar {
-  height: 6px;
-}
-.works-slider::-webkit-scrollbar-track {
-  background: #121215;
-  border-radius: 999px;
-}
-.works-slider::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 999px;
-}
-.works-slider::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  display: grid;
+  overflow: hidden;
 }
 
 .slide-item {
-  flex: 0 0 85%;
-  scroll-snap-align: start;
-  background: #121215;
-  border: 1px solid #27272a;
-  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  grid-area: 1 / 1;
+  width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.slide-item.is-active {
+  visibility: visible;
+  pointer-events: auto;
+  animation: featured-project-fade 0.4s ease;
+}
+
+@keyframes featured-project-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-item.is-active {
+    animation: none;
+  }
+}
+
+.slide-body {
+  flex: 1;
   padding: 20px;
 }
 
-.slide-item h3 {
+.slide-body h3 {
   color: #ffffff;
   margin-bottom: 6px;
 }
 
-.slide-item p {
+.slide-body p {
   font-size: 0.9rem;
   color: #a1a1aa;
 }
@@ -299,9 +308,8 @@ button {
 }
 
 .work-card {
-  background: #121215;
-  border: 1px solid #27272a;
-  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
@@ -329,9 +337,11 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .card-body {
+  flex: 1;
   padding: 20px;
 }
 
@@ -562,11 +572,14 @@ a.contact-card:hover {
   }
 }
 
-.navbar.tile-panel,
+.navbar.tile-panel{
+  --tile1-image:url("./resoces/tile4.png")
+}
 .left-column.tile-panel,
 .skill-tags span.tile-panel,
 .slide-item.tile-panel,
 .slide-thumb.tile-panel,
+.slide-body.tile-panel,
 .work-card.tile-panel,
 .card-thumb.tile-panel,
 .card-tags span.tile-panel,
@@ -641,11 +654,53 @@ b,
 .skill-tags > span,
 .social-more-btn,
 .sub-label,
-.slide-thumb,
-.card-thumb,
 .card-tags > span,
 .project-links a,
 .contact-icon,
 .copy-btn {
   letter-spacing: 0.1em;
+}
+
+.slide-thumb.tile-panel:not(:has(img)),
+.card-thumb.tile-panel:not(:has(img)) {
+  --tile1-image: url("./resoces/tile5.png");
+}
+
+.slide-body.tile-panel {
+  --tile-slice: 1 1 1 1;
+  --tile-border-width: 1.5px 2px 2px 1px;
+  padding: 24px 28px 24px 48px;
+}
+
+/* 1. モーダル全体のサイズと内側の余白を広げて、外枠の光・影と中身が被らないようにする */
+.contact-modal.tile-panel {
+  max-width: 560px;          /* 横幅を少し広げてゆとりを持たせる（元は480px） */
+  box-sizing: border-box;
+  --tile-slice: 1 1 1 1;
+  --tile-border-width: 1px 2px 1px 1px;
+}
+
+.contact-modal .modal-inner {
+  /* 上・右・下・左の余白を広げる（左の光の帯と右の影を避ける） */
+  padding: 36px 44px 44px 48px;
+}
+
+/* 2. モーダル内の各カード（GitHub, X, Note, Email）の余白調整 */
+.contact-modal .contact-card {
+  /* 左側の余白を広げて、アイコン（GHなど）がカードの光の帯と被らないようにする */
+  padding: 14px 20px 14px 28px;
+  gap: 16px;
+}
+
+/* 3. カード同士の縦の間隔も少し広げてスッキリさせる */
+.contact-modal .contact-list {
+  gap: 16px;
+}
+
+.contact-modal .contact-card.email-box .contact-info {
+  flex: 0 1 auto; /* 横いっぱいに広がるのをやめる */
+}
+
+.contact-modal .copy-btn {
+  margin-left: 12px;
 }

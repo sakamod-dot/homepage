@@ -2,9 +2,9 @@
   {
     "title": "NewsDataDir",
     "description": "ollmaによるRSS経済ニュースの分析ライブラリ",
-    "thumbnail": "Python",
+    "image": "images/economy.jpg",
     "tags": ["Pyhon"],
-    "featured": false,
+    "featured": true,
     "links": [
       { "label": "GitHub", "url": "https://github.com/sakamod-dot/newsdatadir" }
     ]
