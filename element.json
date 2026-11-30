@@ -12,7 +12,7 @@
   },
   {
     "title": "怪談白補助ツール",
-    "description": "TRPGの怪談白をやりやすくするツールです。本来トップページに使うべきルートドメインをうっかり割り当ててしまったけど、面白いから放置。",
+    "description": "TRPGの怪談白をやりやすくするツールです。",
     "image": "images/fire.png",
     "tags": ["JavaScript", "HTML / CSS"],
     "featured": true,
