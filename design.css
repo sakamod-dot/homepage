@@ -11,6 +11,13 @@
   --tile-slice: 1 1 1 1;
   --tile-border-width: 1px 1px 1px 1px;
   --tile2-size: 128px;
+  --text-main: #F1F0FA;
+  --text-secondary: #C7C4E3;
+  --text-accent: #9E99D9;
+  --tile2-text-main: #F7EFF5;
+  --tile2-text-secondary: #DEC4D6;
+  --tile2-text-accent: #C79AB9;
+  --tile2-text-decorative: #AD729B;
 }
 
 html {
@@ -19,7 +26,7 @@ html {
 
 body {
   font-family: "Chakra Petch", "Noto Sans JP", sans-serif;
-  color: #f1f5f9;              /* 明るいオフホワイトの文字 */
+  color: var(--tile2-text-main);
   background-color: #09090b;   /* 深い漆黒のベース背景 */
   background-image: url("./resoces/tile2.png");
   background-size: var(--tile2-size) var(--tile2-size);
@@ -207,14 +214,14 @@ button {
 
 .right-column h2 {
   font-size: 1.8rem;
-  color: #ffffff;
+  color: var(--tile2-text-main);
   margin-bottom: 16px;
 }
 
 .sub-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #71717a;
+  color: var(--tile2-text-secondary);
   margin-bottom: 12px;
 }
 
@@ -606,6 +613,34 @@ a.contact-card.tile-button,
   padding: 4px 10px;
 }
 
+.nav-links a.tile-button,
+.social-icons a.tile-button,
+.social-more-btn.tile-button,
+.project-links a.tile-button,
+a.contact-card.tile-button,
+.close-btn.tile-button,
+.copy-btn.tile-button {
+  color: var(--tile2-text-main);
+}
+
+.nav-links a.tile-button:hover,
+.social-icons a.tile-button:hover,
+.social-more-btn.tile-button:hover,
+.project-links a.tile-button:hover,
+a.contact-card.tile-button:hover,
+.close-btn.tile-button:hover,
+.copy-btn.tile-button:hover {
+  color: var(--tile2-text-accent);
+}
+
+.contact-modal.tile-panel a.contact-card.tile-button .contact-info strong {
+  color: var(--tile2-text-main);
+}
+
+.contact-modal.tile-panel a.contact-card.tile-button .contact-info span {
+  color: var(--tile2-text-secondary);
+}
+
 .nav-links a.tile-button:hover,
 .social-icons a.tile-button:hover,
 .social-more-btn.tile-button:hover,
@@ -617,7 +652,7 @@ a.contact-card.tile-button:hover,
 }
 
 .social-icons a.tile-button:hover {
-  color: #ffffff;
+  color: var(--tile2-text-accent);
 }
 
 .copy-btn.copied.tile-button {
@@ -685,4 +720,52 @@ b,
 
 .contact-modal .copy-btn {
   margin-left: 12px;
+}
+
+/* tile1 / tile4 上のテキストは、tile2 の文字とは別に淡いラベンダー系で統一する */
+.navbar.tile-panel {
+  color: var(--text-main);
+}
+
+.navbar.tile-panel .nav-logo {
+  color: var(--text-main);
+}
+
+.left-column.tile-panel {
+  color: var(--text-main);
+}
+
+.left-column.tile-panel .info-block h2,
+.left-column.tile-panel .lead,
+.left-column.tile-panel .profile-list {
+  color: var(--text-secondary);
+}
+
+.left-column.tile-panel .name,
+.left-column.tile-panel .profile-list strong,
+.left-column.tile-panel .skill-tags > span {
+  color: var(--text-main);
+}
+
+.slide-body.tile-panel,
+.card-body.tile-panel,
+.contact-modal.tile-panel {
+  color: var(--text-main);
+}
+
+.slide-body.tile-panel h3,
+.card-body.tile-panel h3,
+.contact-modal.tile-panel .modal-header h2 {
+  color: var(--text-main);
+}
+
+.slide-body.tile-panel p,
+.card-body.tile-panel p,
+.contact-modal.tile-panel .modal-desc,
+.card-tags > span.tile-panel {
+  color: var(--text-secondary);
+}
+
+.contact-modal.tile-panel .contact-icon.tile-panel {
+  color: var(--text-main);
 }
