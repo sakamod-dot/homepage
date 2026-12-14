@@ -22,6 +22,16 @@
     ]
   },
   {
+    "title": "EastCompass",
+    "description": "自作の便利ツールをまとめたトレード補助ソフト",
+    "image": "images/compas.png",
+    "tags": ["C#"],
+    "featured": true,
+    "links":[
+      {"label":"GitHub","url":"https://github.com/sakamod-dot/EastCompass"}
+    ]
+  },
+  {
     "title": "Pixiv APIトークン取得ツール",
     "description": "トークンを引っ張ってくるexeです。",
     "image": "images/DL.png",
