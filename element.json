@@ -23,12 +23,13 @@
   },
   {
     "title": "EastCompass",
-    "description": "自作の便利ツールをまとめたトレード補助ソフト",
+    "description": "自作の便利ツールをまとめたトレード補助ソフトにする予定",
     "image": "images/compas.png",
     "tags": ["C#"],
     "featured": true,
     "links":[
-      {"label":"GitHub","url":"https://github.com/sakamod-dot/EastCompass"}
+      {"label":"GitHub","url":"https://github.com/sakamod-dot/EastCompass"},
+      {"label":"Note","url":"https://note.com/sakamod/n/nd3aff10afc51?app_launch=false"}
     ]
   },
   {
